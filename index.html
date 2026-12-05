@@ -1184,24 +1184,6 @@
             }
         }
 
-        // HMAC Generation Function
-        async function getIdentifierHash(identifier) {
-            try {
-                const response = await fetch('/api/chatwoot-hmac', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({ identifier })
-                });
-
-                const data = await response.json();
-                return data.identifierHash;
-            } catch (error) {
-                console.error('Failed to generate HMAC:', error);
-                return null;
-            }
-        }
 
         // Chatwoot Settings Configuration
         window.chatwootSettings = {
@@ -1265,9 +1247,6 @@
             const userIdentifier = generateUserIdentifier();
             console.log('User Identifier:', userIdentifier);
 
-            // Get HMAC hash for identity validation
-            const identifierHash = await getIdentifierHash(userIdentifier);
-
             // Get additional user info (optional)
             const userInfo = await getUserInfo();
 
@@ -1284,19 +1263,11 @@
                     baseUrl: BASE_URL
                 });
 
-                // Set user information with identity validation
-                if (identifierHash) {
-                    window.$chatwoot.setUser(userIdentifier, {
-                        identifier_hash: identifierHash,
-                        name: 'Website Visitor',
-                        email: '', // Will be collected during conversation
-                        phone_number: '', // Will be collected during conversation
-                        ...userInfo // Include IP, city, country if available
-                    });
-
-                    console.log('Chatwoot initialized with identity validation');
-                } else {
-                    console.warn('Chatwoot initialized without identity validation (HMAC failed)');
+                // Identity validation is off for this inbox (#188): the visitor is
+                // anonymous until they share details in the chat. What the page
+                // knows about the visit goes in as conversation attributes.
+                if (userInfo && Object.keys(userInfo).length) {
+                    window.$chatwoot.setCustomAttributes({ visitor_id: userIdentifier, ...userInfo });
                 }
 
                 // Set custom attributes

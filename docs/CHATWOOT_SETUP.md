@@ -60,7 +60,7 @@ You need to set **3 environment variables** in Cloudflare Pages:
 
    **Variable 1: User Identity Validation Key**
    - **Variable name:** `CHAT_WIDGET_USER_VALIDATION_KEY`
-   - **Value:** `F91s2b7fq8qGtGhoAA4VKQzw`
+   - **Value:** not used any more (identity validation is off for inbox #188; a key like this is a secret and never goes in the repo)
    - **Environment:** Production (and Preview if needed)
    - **Purpose:** Used for HMAC SHA-256 identity validation
 
