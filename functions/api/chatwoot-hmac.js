@@ -2,8 +2,8 @@
  * Chatwoot HMAC Generation API
  * Generates HMAC hash for identity validation
  *
- * Environment Variable Required:
- * CHATWOOT_IDENTITY_TOKEN=F91s2b7fq8qGtGhoAA4VKQzw
+ * Environment Variable Required (set as a Pages secret, never in the repo):
+ * CHAT_WIDGET_USER_VALIDATION_KEY
  */
 
 export async function onRequest(context) {

@@ -95,12 +95,12 @@ async function handleSendMail({ request, env, waitUntil }) {
   let replyTo;
   try {
     rendered = renderForType(formType, data);
-    replyTo = typeof data.email === 'string' ? data.email : undefined;
+    replyTo = replyAddress(data);
   } catch (err) {
     return jsonResponse({ ok: false, error: err.message }, 400, cors);
   }
 
-  const recipients = (env.NOTIFY_EMAILS || 'contact@ivorytusk.co.in')
+  const recipients = (env.NOTIFY_EMAILS || 'contact@ivorytusk.ai')
     .split(',')
     .map(s => s.trim())
     .filter(Boolean);
@@ -310,6 +310,22 @@ function buildMimeMessage(msg) {
 // RFC 5321: lines beginning with '.' must be doubled inside DATA.
 function dotStuff(body) {
   return body.replace(/\r?\n/g, '\r\n').replace(/\r\n\./g, '\r\n..');
+}
+
+// The submitter as the Reply-To, so a reply (and LiveLoop's contact, which it
+// takes from Reply-To before From) reaches them. The address is checked and the
+// name is stripped of line breaks and quotes: both land in a mail header, where
+// a CR/LF would start a header of the visitor's choosing.
+const EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+function replyAddress(data) {
+  const email = typeof data.email === 'string' ? data.email.trim() : '';
+  if (!email) return undefined;
+  if (email.length > 254 || !EMAIL_RE.test(email)) throw new Error('Please enter a valid email address');
+  const name = typeof data.name === 'string' ? data.name.replace(/[\r\n"\\<>]/g, ' ').trim().slice(0, 100) : '';
+  if (!name) return email;
+  // An encoded word must not sit inside quotes (RFC 2047 §5), so quote only plain ASCII.
+  return /^[\x20-\x7E]*$/.test(name) ? `"${name}" <${email}>` : `${encodeMimeHeader(name)} <${email}>`;
 }
 
 function encodeMimeHeader(value) {
