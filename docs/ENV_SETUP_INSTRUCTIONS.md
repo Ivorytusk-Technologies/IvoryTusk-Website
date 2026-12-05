@@ -26,7 +26,7 @@ Click **"Add variable"** for each of the following:
 
 ```
 Variable name: CHAT_WIDGET_USER_VALIDATION_KEY
-Value: F91s2b7fq8qGtGhoAA4VKQzw
+Value: (not used any more; a key like this is a secret and never goes in the repo)
 Environment: Production ☑️  Preview ☑️
 ```
 
@@ -139,7 +139,7 @@ Expected response:
 
 **Solution:**
 1. Verify `CHAT_WIDGET_USER_VALIDATION_KEY` is set
-2. Value should be: `F91s2b7fq8qGtGhoAA4VKQzw`
+2. Not used any more: identity validation is off for inbox #188
 3. Redeploy
 
 ### Issue: Widget doesn't load

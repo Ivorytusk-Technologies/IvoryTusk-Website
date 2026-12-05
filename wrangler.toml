@@ -29,7 +29,12 @@ SMTP_HOST = "smtp.gmail.com"
 SMTP_PORT = "465"
 SMTP_USERNAME = "general@ivorytusk.co.in"
 SMTP_FROM = "IvoryTusk AI Solutions <support@ivorytusk.co.in>"
-NOTIFY_EMAILS = "contact@ivorytusk.co.in"
+NOTIFY_EMAILS = "contact@ivorytusk.ai"   # LiveLoop inbox #127 reads this mailbox
+# Chat bubble: LiveLoop account 1, inbox #188 "IvoryTusk Website". The token is
+# the public widget token every visitor's browser receives; with [vars] here,
+# Pages ignores variables set in the dashboard, which is how the bubble was lost.
+CHAT_WIDGET_BASE_URL = "https://liveloop.ivorytusk.co.in"
+CHAT_WIDGET_TOKEN = "8gpdmRrEpFPdk1qUocKEVKNC"
 
 # Set the password as a secret (never in source):
 #   wrangler pages secret put SMTP_PASSWORD --project-name=ivorytusk-website
