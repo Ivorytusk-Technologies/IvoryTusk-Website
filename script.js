@@ -474,7 +474,7 @@ document.addEventListener('DOMContentLoaded', function () {
             console.error('Error submitting form:', error);
 
             // Show user-friendly error message
-            alert('There was an error submitting your form. Please try again or contact us directly at contact@ivorytusk.co.in or +91 9909507799');
+            alert('There was an error submitting your form. Please try again or contact us directly at contact@ivorytusk.ai or +91 9909507799');
             closeModal();
         } finally {
             // Reset button state

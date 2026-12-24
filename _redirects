@@ -3,3 +3,5 @@
 /privacy /privacy-policy.html 200
 /brochures /#brochures 301
 /brochures.html /#brochures 301
+/public / 301
+/public/* / 301
