@@ -408,7 +408,7 @@ body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans
   </div>
   <div class="footer">
     <p>&copy; 2026 IvoryTusk AI Solutions. All rights reserved.</p>
-    <p style="margin-top: 4px;">ivorytusk.co.in</p>
+    <p style="margin-top: 4px;">ivorytusk.ai</p>
   </div>
 </div>
 </body></html>`;

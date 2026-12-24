@@ -2,56 +2,56 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Home Page -->
   <url>
-    <loc>https://ivorytusk.co.in/</loc>
-    <lastmod>2026-06-02</lastmod>
+    <loc>https://ivorytusk.ai/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
   
   <!-- Pricing Page -->
   <url>
-    <loc>https://ivorytusk.co.in/price-list.html</loc>
-    <lastmod>2026-06-02</lastmod>
+    <loc>https://ivorytusk.ai/price-list</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   
   <!-- Contact Us Page -->
   <url>
-    <loc>https://ivorytusk.co.in/contact.html</loc>
-    <lastmod>2026-06-02</lastmod>
+    <loc>https://ivorytusk.ai/contact</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   
   <!-- Company Information Page -->
   <url>
-    <loc>https://ivorytusk.co.in/company-info.html</loc>
-    <lastmod>2026-06-02</lastmod>
+    <loc>https://ivorytusk.ai/company-info</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
   
   <!-- Terms & Conditions Page -->
   <url>
-    <loc>https://ivorytusk.co.in/terms-of-service.html</loc>
-    <lastmod>2026-06-02</lastmod>
+    <loc>https://ivorytusk.ai/terms-of-service</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
   </url>
   
   <!-- Privacy Policy Page -->
   <url>
-    <loc>https://ivorytusk.co.in/privacy-policy.html</loc>
-    <lastmod>2026-06-02</lastmod>
+    <loc>https://ivorytusk.ai/privacy-policy</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
   </url>
   
   <!-- Refund & Cancellation Policy Page -->
   <url>
-    <loc>https://ivorytusk.co.in/refund-policy.html</loc>
-    <lastmod>2026-06-02</lastmod>
+    <loc>https://ivorytusk.ai/refund-policy</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
   </url>

@@ -1,17 +1,13 @@
 # robots.txt for IvoryTusk AI Solutions
-# https://ivorytusk.co.in
+# https://ivorytusk.ai
 
 User-agent: *
 Allow: /
 
-# Block search engines from crawling utility/development/redirect pages
-Disallow: /public/
+# Form and test endpoints, and the QR code link that opens WhatsApp.
+# Test pages carry their own noindex tag, so they must stay crawlable.
 Disallow: /api/
 Disallow: /qr
-Disallow: /qr.html
-Disallow: /visualizer.html
-Disallow: /visualizer2.html
-Disallow: /test-audio.html
 
 # Sitemap location
-Sitemap: https://ivorytusk.co.in/sitemap.xml
+Sitemap: https://ivorytusk.ai/sitemap.xml
